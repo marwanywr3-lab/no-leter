@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بدون حرف</title>
+<meta name="description" content="لعبة كتابة عربية: يعطيك موضوع وحرف ممنوع، وتكتب 200 كلمة على الأقل بدون الحرف.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/*STAMP*/
+/*TOKENS*/
+/*BASE*/
+/* the page */
+:root {
+  --hairline-plate: var(--color-card); --hairline-hi: var(--color-ink); --hairline-edge: var(--color-muted);
+  --hairline-mid: var(--color-edge); --hairline-lo: var(--color-rule); --hairline-stroke: 1;
+  --text-word: 1.25rem; --text-letter: 7.5rem;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='.012 .09' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .35 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+body { background: var(--grain), var(--fibre), var(--color-paper); min-height: 100vh; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); padding-block: var(--space-lg); }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: var(--text-3xl); letter-spacing: 0; line-height: 1; margin-inline-end: auto; }
+.brand mark { padding-inline: 0.18em; border-radius: 10px; }
+mark { background: color-mix(in oklab, var(--color-accent) 55%, transparent); color: inherit; box-decoration-break: clone; }
+.levels { display: inline-flex; gap: var(--space-xs); border: 0; margin: 0; padding: 0; }
+.pill { position: relative; }
+.pill input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.pill span { display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--space-md); border-radius: var(--radius-pill); background: var(--grain), var(--color-card); box-shadow: inset 0 0 0 1px var(--color-rule); font-weight: 600; transition: background-color var(--dur-micro) var(--ease-snap), color var(--dur-micro) var(--ease-snap); }
+.pill input:checked + span { background: var(--color-ink); color: var(--color-paper); }
+.pill input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.btn { --edge: 5px; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 52px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-stock); font-weight: 600; font-size: var(--text-md); color: var(--color-ink); cursor: pointer; background: var(--grain), var(--fibre), var(--color-card); box-shadow: inset 0 0 0 1px var(--color-rule), 0 var(--edge) 0 0 var(--color-edge); transition: translate var(--dur-micro) var(--ease-snap), box-shadow var(--dur-micro) var(--ease-snap); }
+.btn:hover { --edge: 7px; translate: 0 -2px; }
+.btn:active { --edge: 1px; translate: 0 4px; }
+.btn--primary { background: var(--grain), var(--fibre), var(--color-accent); color: var(--color-accent-ink); box-shadow: 0 var(--edge) 0 0 var(--color-accent-deep); transition-timing-function: var(--ease-spring); }
+.btn--small { min-height: 44px; padding: 0 var(--space-md); --edge: 4px; }
+.btn[disabled] { cursor: not-allowed; color: var(--color-muted); background: var(--color-paper-2); box-shadow: inset 0 0 0 1px var(--color-rule); translate: 0 0; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: start; padding-bottom: var(--space-2xl); }
+.col { display: grid; gap: var(--space-lg); min-width: 0; }
+.card { position: relative; background: var(--grain), var(--fibre), var(--color-card); border-radius: var(--radius-card); box-shadow: var(--shadow-card), inset 0 0 0 1px var(--color-rule); padding: var(--space-lg); min-width: 0; }
+.card h2 { font-size: var(--text-3xl); max-width: none; letter-spacing: 0; line-height: 1.25; }
+.hint { color: var(--color-muted); font-size: var(--text-sm); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin-top: var(--space-md); }
+
+.stagecard { padding: var(--space-md) var(--space-md) var(--space-sm); background: var(--grain), var(--fibre), var(--color-sugar); }
+.stagecard .hint { min-height: 1.5em; margin-top: 0; }
+[data-hairline] { max-width: 420px; margin-inline: auto; direction: ltr; }
+
+.ban { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-lg); align-items: center; }
+.tile { display: grid; place-items: center; width: 168px; aspect-ratio: 1; border-radius: var(--radius-card); background: var(--grain), var(--fibre), var(--color-accent-3); color: var(--color-ink); font-family: var(--font-display); font-weight: 700; font-size: var(--text-letter); line-height: 1; box-shadow: inset 0 0 0 1px var(--color-ink), 0 6px 0 0 var(--color-ink); padding-bottom: 0.08em; }
+.ban p { font-size: var(--text-lg); line-height: 1.4; max-width: 30ch; }
+
+.write { padding: var(--space-md); }
+.field { display: grid; border-radius: var(--radius-input); background: var(--color-paper); box-shadow: inset 0 0 0 1px var(--color-muted); }
+.field:focus-within { box-shadow: inset 0 0 0 2px var(--color-focus); }
+.field > * { grid-area: 1 / 1; font: 500 var(--text-word)/1.9 var(--font-body); padding: var(--space-md) var(--space-lg); white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; letter-spacing: 0; margin: 0; border: 0; min-width: 0; }
+.mirror { pointer-events: none; color: var(--color-ink); min-height: 22rem; }
+.mirror mark.bad { background: color-mix(in oklab, var(--color-accent-3) 70%, transparent); border-radius: 6px; padding: 0 0.08em; }
+#text { width: 100%; height: 100%; resize: none; overflow: hidden; background: transparent; color: transparent; caret-color: var(--color-ink); outline: none; }
+#text::placeholder { color: var(--color-muted); }
+#text::selection { background: color-mix(in oklab, var(--color-accent-2) 28%, transparent); color: transparent; }
+
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); margin-top: var(--space-md); }
+.stat { padding: var(--space-sm) var(--space-md); border-radius: var(--radius-stock); background: var(--color-paper-2); }
+.stat b { display: block; font-size: var(--text-2xl); line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat small { color: var(--color-muted); font-size: var(--text-sm); }
+.stat.is-bad b { color: var(--color-error); }
+.meter { height: 8px; border-radius: var(--radius-pill); background: var(--color-paper-3); margin-top: var(--space-md); overflow: hidden; }
+.meter i { display: block; height: 100%; width: 100%; background: var(--color-mint); transform-origin: right center; transform: scaleX(0); transition: transform var(--dur-short) var(--ease-snap); }
+.status { margin-top: var(--space-md); min-height: 1.6em; font-weight: 600; }
+.status.is-bad { color: var(--color-error); }
+.status.is-ok { color: var(--color-mint-deep); }
+
+.result { display: grid; gap: var(--space-sm); background: var(--grain), var(--fibre), var(--color-accent); border-radius: var(--radius-card); padding: var(--space-lg); margin-top: var(--space-md); box-shadow: inset 0 0 0 1px var(--color-ink); }
+.result h2 { font-size: var(--text-3xl); }
+.result .big { font-size: var(--text-3xl); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+[dir="ltr"] .meter i { transform-origin: left center; }
+@media (max-width: 60rem) { .layout { grid-template-columns: minmax(0, 1fr); } .stagecard { display: none; } }
+@media (max-width: 40rem) { .ban { grid-template-columns: minmax(0, 1fr); justify-items: start; } .tile { width: 132px; font-size: 5.5rem; } .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .brand { font-size: var(--text-2xl); } }
+</style>
+</head>
+<body>
+<noscript><p class="container" style="padding-block:24px">اللعبة تحتاج جافاسكربت تشتغل.</p></noscript>
+<header class="container bar">
+  <div class="brand" data-i18n-html="brand"></div>
+  <fieldset class="levels" aria-label="Language">
+    <label class="pill"><input type="radio" name="lang" value="ar" checked><span>العربية</span></label>
+    <label class="pill"><input type="radio" name="lang" value="en"><span>English</span></label>
+  </fieldset>
+  <fieldset class="levels" data-i18n-aria="levels">
+    <label class="pill"><input type="radio" name="lv" value="easy"><span data-i18n="easy"></span></label>
+    <label class="pill"><input type="radio" name="lv" value="mid" checked><span data-i18n="mid"></span></label>
+    <label class="pill"><input type="radio" name="lv" value="hard"><span data-i18n="hard"></span></label>
+  </fieldset>
+  <button class="btn btn--primary" id="newRound" type="button" data-i18n="newRound"></button>
+</header>
+
+<main class="container layout">
+  <div class="col">
+    <section class="card" aria-labelledby="topic">
+      <h2 id="topic"></h2>
+      <p class="hint" data-i18n="topicHint"></p>
+      <div class="row"><button class="btn btn--small" id="reTopic" type="button" data-i18n="reTopic"></button></div>
+    </section>
+    <section class="card ban" data-i18n-aria="banLabel">
+      <div class="tile" id="letter" aria-hidden="true"></div>
+      <div>
+        <p id="banText"></p>
+        <div class="row"><button class="btn btn--small" id="reLetter" type="button" data-i18n="reLetter"></button></div>
+      </div>
+    </section>
+    <section class="card stagecard" aria-hidden="true">
+      <div id="stage"></div>
+      <p class="hint" id="keyRead"></p>
+    </section>
+  </div>
+
+  <section class="card write" data-i18n-aria="writeLabel">
+    <div class="field">
+      <div class="mirror" id="mirror" aria-hidden="true"></div>
+      <textarea id="text" lang="ar" dir="rtl" spellcheck="false" autocomplete="off" aria-describedby="status" data-i18n-ph="ph"></textarea>
+    </div>
+    <div class="meter" aria-hidden="true"><i id="bar"></i></div>
+    <div class="stats">
+      <div class="stat"><b id="words">0</b><small data-i18n="wordsOf"></small></div>
+      <div class="stat" id="badBox"><b id="bad">0</b><small data-i18n="badLabel"></small></div>
+      <div class="stat"><b id="clock">00:00</b><small data-i18n="timeLabel"></small></div>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div class="row"><button class="btn btn--primary" id="finish" type="button" disabled data-i18n="finish"></button></div>
+    <div class="result" id="result" hidden>
+      <h2 data-i18n="doneTitle"></h2>
+      <p class="big" id="resTime"></p>
+      <p id="resBest"></p>
+      <div class="row"><button class="btn" id="again" type="button" data-i18n="again"></button></div>
+    </div>
+  </section>
+</main>
+
+<script>/*KERNEL*/</script>
+<script>
+/* the page hosts one figure, the way the bench does */
+(() => {
+  const stage = document.getElementById("stage"), keyRead = document.getElementById("keyRead");
+  window.hairline = (figure) => {
+    HL.inject(document);
+    stage.setAttribute("data-hairline", figure.name);
+    const svg = HL.mk("svg", { viewBox: "0 0 400 320", "aria-hidden": "true" }, stage);
+    const words = { rest: "", locked: () => document.documentElement.lang === "en" ? "This key is banned. It will not move." : "هذا الزر ممنوع، ما يتحرك." };
+    const read = { set textContent(v) { keyRead.textContent = v === "rest" ? "" : v === "locked" ? words.locked() : (document.documentElement.lang === "en" ? "Key " : "الزر ") + Number(v); }, get textContent() { return ""; } };
+    figure.mount({ stage, svg, read }, figure.range[1]);
+  };
+})();
+</script>
+<script type="module">/*FIGURE*/</script>
+<script>/*GAME*/</script>
+</body>
+</html>
